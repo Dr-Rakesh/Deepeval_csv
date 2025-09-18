@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Uploader</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script> <!-- Include PapaParse -->
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+            text-align: center;
+            width: 80%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto;
+            width: 150px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .upload-section {
+            margin-top: 20px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        label {
+            display: block;
+            background-color: #e0e0e0;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 200px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+        }
+
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:disabled {
+            background-color: #cccccc;
+        }
+
+        /* Scrollable Report Section */
+        .report {
+            margin-top: 20px;
+            max-height: 400px; /* Set a max height */
+            overflow-y: auto;  /* Enable vertical scrolling */
+            padding: 10px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+        }
+
+        .report-item {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .download-link {
+            color: #007bff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .download-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Spinner CSS */
+        .spinner {
+            display: none; /* Hidden by default */
+            margin: 20px auto;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: #007bff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="/static/logo.png" alt="Intuitive Cloud Logo" class="logo">
+        <h1>Upload CSV file</h1>
+
+        <div class="upload-section">
+            <label for="file-upload">Choose CSV file</label>
+            <input type="file" id="file-upload" accept=".csv">
+        </div>
+
+        <button id="submit-btn" class="submit-btn" disabled>SUBMIT</button>
+
+        <!-- Spinner -->
+        <div id="spinner" class="spinner"></div>
+
+        <!-- Scrollable report section -->
+        <div id="report-section" class="report"></div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-upload');
+        const submitBtn = document.getElementById('submit-btn');
+        const reportSection = document.getElementById('report-section');
+        const spinner = document.getElementById('spinner'); // Spinner element
+        let csvData = [];
+
+        // Show spinner
+        function showSpinner() {
+            spinner.style.display = 'block';
+        }
+
+        // Hide spinner
+        function hideSpinner() {
+            spinner.style.display = 'none';
+        }
+
+        // Enable the submit button when a file is selected
+        fileInput.addEventListener('change', function() {
+            if (fileInput.files.length > 0) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        });
+
+        // Read the CSV file
+        submitBtn.addEventListener('click', function() {
+            const file = fileInput.files[0];
+            if (file) {
+                showSpinner(); // Show spinner when the process starts
+                Papa.parse(file, {
+                    header: true, // Use the first row as headers
+                    skipEmptyLines: true, // Skip empty lines
+                    complete: function(results) {
+                        csvData = results.data;
+                        sendRowsOneByOne();
+                    },
+                    error: function(error) {
+                        console.log(error);
+                        alert('Error parsing CSV file.');
+                        hideSpinner(); // Hide spinner if an error occurs
+                    },
+                });
+            }
+        });
+
+        // Send each row one by one to the backend and handle the response
+        async function sendRowsOneByOne() {
+            reportSection.innerHTML = ''; // Clear previous report
+
+            for (const row of csvData) {
+                try {
+                    // Send the row as a POST request to the FastAPI backend
+                    const response = await fetch('http://127.0.0.1:8000/api/az_deepeval', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            paragraph_content: row.contexts,
+                            user_question: row.questions,
+                            user_answer: row.answers,
+                            llm_answer: row.llm_answer
+                        })
+                    });
+
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        generateReport(row, url);
+                    } else {
+                        throw new Error('Failed to generate report');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while processing the CSV rows. Please try again.');
+                }
+            }
+
+            hideSpinner(); // Hide spinner after processing is complete
+        }
+
+        // Generate report for each row
+        function generateReport(row, downloadUrl) {
+            const reportItem = document.createElement('div');
+            reportItem.classList.add('report-item');
+            reportItem.innerHTML = `
+                <h4>Question: ${row.questions}</h4>
+                <p><strong>Answer:</strong> ${row.answers}</p>
+                <p><strong>Context:</strong> ${row.contexts}</p>
+                <p><strong>LLM Answer:</strong> ${row.llm_answer}</p>
+                <a href="${downloadUrl}" class="download-link" download="evaluation_report.pdf">Download Report</a>
+            `;
+            reportSection.appendChild(reportItem);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+matplotlib
+numpy
+nltk
+deepeval
+python-dotenv
+pandas
+langchain-openai
+reportlab
+rouge-score
+nest-asyncio
+uvicorn
+fastapi
+pydantic
+openai

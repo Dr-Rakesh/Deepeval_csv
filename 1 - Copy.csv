@@ -1,0 +1,1390 @@
+questions,answers,contexts,llm_answer
+How can I customize Active Workspace?,You can configure nearly every aspect of the commands for the Active Workspace interface.,"User interface configuration for Active Workspace
+How do I change the user interface for Active Workspace?
+You generally change the user interface for Active Workspace using customization methods. However, as an administrator, you can perform simple configurations that only involve changing certain configuration files, such as style sheets.
+
+Why configure the user interface?
+You can emphasize information specific to your company's processes, such as displaying custom properties on tiles or exposing custom business object types.
+
+What can I configure?
+In Active Workspace, you can:
+
+Configure the home page.
+
+Configure tables.
+
+Change which properties appear on object cells.
+
+Change the layout of the main work area.
+
+Add commands to the user interface.
+
+Enable your custom business object.
+
+Enable your custom workflow handler.
+
+Define the revision rule list.","Hello! Customizing Active Workspace in Teamcenter can significantly enhance your user experience by tailoring the interface to meet your specific needs. The customization process involves modifying configuration files to define the interface's look, feel, and behavior. Here’s a detailed guide on how you can customize Active Workspace:
+
+
+Stylesheets: You can use CSS to customize the appearance of Active Workspace. This allows you to change colors, fonts, and layout styles according to your preferences.
+
+
+Perspective and Role Configuration: You can set up user roles and perspectives, which helps in controlling what each user sees when they log into Active Workspace. This involves defining XML and JSON configuration files.
+
+
+Customization of Commands and Tools: You can modify existing tools or add new commands to suit specific user needs. This customization is usually done through XML configurations where you define the tools and commands available to users.
+
+
+Widgets and Plugins: Active Workspace allows the integration of custom widgets or plugins to extend its functionality. This provides the flexibility to add new components that can perform specific tasks.
+
+
+Development Environment Testing: Before deploying any customization to a production environment, it's crucial to thoroughly test all changes in a development environment. This helps ensure that everything functions as expected without disrupting the production environment.
+
+
+
+For more detailed guidance, you can refer to Siemens' support documentation at https://support.sw.siemens.com/. This resource provides comprehensive information and support for customizing Active Workspace.
+
+If you have specific questions or need further assistance with customizing certain aspects, feel free to ask! I'm here to help."
+How does it work?,"When the user selects an object, the universal viewer builds a list of available files and their associated viewers from the AWC_defaultViewerConfig.VIEWERCONFIG preference values. Each entry is one of two types: SEARCHORDER.objectType = relationType, relationType, ... or datasetType.viewerName = namedReference.","How do I?
+The following is a set of best practices for commonly asked questions gathered into one place for easy access.
+
+Display 3D models
+
+Examine 3D models
+
+View 3D models from preset viewing angles
+
+Smooth the edges of 3D models
+
+Capture an image of a 3D model
+
+Create line drawings from 3D models
+
+View part properties
+
+Add text markups to the 3D scene
+
+Add callouts to parts
+
+Measure angles on 3D models
+
+Save 3D measurements
+
+Display Product Manufacturing Information (PMI)
+
+Change the color of a part
+
+Create 3D snapshots
+
+Create Visual Reports
+
+Email your work session
+
+View 2D images
+
+Compare 2D images
+
+Change 3D display modes
+
+Create shortcuts to file locations
+
+Change the background color","Hello! Thank you for your question about Siemens PLM software. Siemens PLM products like NX, Teamcenter, and Capital each serve unique roles in product lifecycle management.
+
+
+NX is a comprehensive CAD/CAM/CAE software suite used for product design, engineering, and manufacturing. It offers advanced capabilities for modeling, simulation, and manufacturing, facilitating efficient and innovative product development.
+
+
+Teamcenter is a widely used product lifecycle management (PLM) system that connects people and processes across functional silos with a digital thread, thereby optimizing productivity and innovation. It helps manage product data and processes, ensuring collaboration and data integrity across the enterprise.
+
+
+Capital is a suite of software tools specifically designed for the design, manufacture, and service of electrical systems. It is particularly useful in industries such as automotive, aerospace, and machinery, where complex electrical systems are integral to product functionality.
+
+
+
+If you have more specific questions about any of these products or need further details, feel free to ask. I'm here to help!"
+Where can we use them?,"You can use dynamic compound properties in tables and in place of single properties in various places like property in an XRT style sheet, column configuration, and source of an object set table.","How do I?
+The following is a set of best practices for commonly asked questions gathered into one place for easy access.
+
+Display 3D models
+
+Examine 3D models
+
+View 3D models from preset viewing angles
+
+Smooth the edges of 3D models
+
+Capture an image of a 3D model
+
+Create line drawings from 3D models
+
+View part properties
+
+Add text markups to the 3D scene
+
+Add callouts to parts
+
+Measure angles on 3D models
+
+Save 3D measurements
+
+Display Product Manufacturing Information (PMI)
+
+Change the color of a part
+
+Create 3D snapshots
+
+Create Visual Reports
+
+Email your work session
+
+View 2D images
+
+Compare 2D images
+
+Change 3D display modes
+
+Create shortcuts to file locations
+
+Change the background color","Hello! Thank you for your question. Siemens PLM products like NX, Teamcenter, and Capital are highly versatile and can be utilized across various industries to enhance product lifecycle management.
+
+
+NX is widely used in industries such as automotive, aerospace, machinery, and electronics for its capabilities in computer-aided design (CAD), engineering (CAE), and manufacturing (CAM). It helps in designing complex products and streamlining engineering processes.
+
+
+Teamcenter serves as a comprehensive product lifecycle management system, offering solutions for industries like automotive, aerospace, consumer products, and more. It facilitates collaboration, data management, and process integration across the entire product lifecycle.
+
+
+Capital is primarily utilized in industries requiring complex electrical system design, such as automotive, aerospace, and transportation. It provides tools for electrical system design, validation, and manufacturing.
+
+
+
+If you have more specific questions or need further information, feel free to ask. I'm here to help!"
+Use of dynamic compound properties with column,"When you use Dynamic Compound Properties (DCP) in a table, they do not repeat information that has already been presented.","Using dynamic compound properties with column configuration
+To use dynamic compound properties in column configuration definitions,
+
+Use the dynamic compound property syntax within the propertyName attribute.
+
+Use the columnName attribute to override the display name, if desired.
+
+For example, when viewing a dataset in a table, you can traverse the specification relation to find the parent revision's current_name property, and then override the Current Name column title with something you define in the TextServer.
+
+
+<ColumnDef objectType=""Dataset""
+           propertyName=""GRMS2P(IMAN_specification,ItemRevision).current_name"" 
+           columnName=""tc_xrt_ds_name""
+           width=""300""
+/>
+If the columnName string is not found in the TextServer definitions, it will be presented as-is.
+
+Note:
+Use columnName only when traversing to other objects. Do not use columnName on regular properties.","Hello! Thank you for reaching out with your question about using dynamic compound properties with columns in Siemens PLM software.
+
+In Teamcenter, dynamic compound properties can significantly enhance the data display within your columns. They allow you to combine multiple properties into a single column, which dynamically updates based on changes in the underlying data. This feature is incredibly useful for creating custom views, tailored reports, or dashboards, giving you the flexibility to analyze data in a way that best suits your needs.
+
+Unfortunately, I don't have specific information on using dynamic compound properties with NX or Capital. The approach may differ, and I'd recommend consulting the documentation or support resources specific to those tools.
+
+For more detailed instructions or support, I suggest visiting the Siemens support site: Siemens Support.
+
+Please let me know if you need further assistance or if there's anything else I can help you with!"
+What is Active Architect?,"Active Architect is a collection of pages that allow you to easily create and manage commands, panels, and other configuration points using the Active Workspace interface.","What is Active Architect?
+Active Architect is a collection of pages that allow you to easily create and manage commands, panels, and other configuration points using the Active Workspace interface. Your changes are stored in the Declarative File Repository as deltas and are displayed in real time while using developer mode. This helps improve your iteration times for UI design changes.
+
+Caution:
+Use dynamic configuration in your development and testing sites only. Siemens Digital Industries Software does not recommend using Active Architect or any other dynamic configuration capabilities in your production environment. Perform user acceptance testing before implementing your changes into a production environment.
+
+Enable Active Architect
+You can install Active Architect using either Deployment Center or Teamcenter Environment Manager (TEM).
+
+Using Deployment Center:
+
+Using TEM:
+
+In the Software task, add the Teamcenter software to your environment. This automatically adds the required applications and components to your environment.
+
+Complete configuration of your environment and deploy it as described in Installing Teamcenter Using Deployment Center.
+
+Create a Teamcenter environment that includes the following components as described in the TEM-based Teamcenter installation guides for Windows or Linux:
+
+Active Workspace client
+
+Teamcenter Microservices
+
+Active Workspace Gateway
+
+Make sure your Corporate Server includes these features:
+
+Active Architect Core
+
+Active Architect?UI Builder
+
+Once installed, log into Teamcenter using the Active Workspace interface and switch to the Active Architect workspace.","Hello! Thank you for your question about the role and functionality of Active Architect within Siemens PLM software.
+
+Active Architect is part of the Siemens PLM suite, specifically designed to facilitate the architecture and design of complex systems. In the context of Siemens Capital, Active Architect helps manage the electrical and electronic systems architecture by providing a robust platform for designing, analyzing, and optimizing system architectures. It allows for the integration of various subsystems and components, ensuring that they work together efficiently and effectively.
+
+This tool is particularly useful in industries such as automotive and aerospace, where complex electrical systems are common. It aids in managing system complexity, enhancing collaboration among teams, and ensuring compliance with industry standards.
+
+If you have more questions or need further assistance, feel free to ask!"
+How to Enable Active Architect?,"Ensure your Teamcenter environment includes the Active Workspace client, Teamcenter Microservices, and Active Workspace Gateway. Also, make sure your Corporate Server includes Active Architect Core and Active Architect?UI Builder.","What is Active Architect?
+Active Architect is a collection of pages that allow you to easily create and manage commands, panels, and other configuration points using the Active Workspace interface. Your changes are stored in the Declarative File Repository as deltas and are displayed in real time while using developer mode. This helps improve your iteration times for UI design changes.
+
+Caution:
+Use dynamic configuration in your development and testing sites only. Siemens Digital Industries Software does not recommend using Active Architect or any other dynamic configuration capabilities in your production environment. Perform user acceptance testing before implementing your changes into a production environment.
+
+Enable Active Architect
+You can install Active Architect using either Deployment Center or Teamcenter Environment Manager (TEM).
+
+Using Deployment Center:
+
+Using TEM:
+
+In the Software task, add the Teamcenter software to your environment. This automatically adds the required applications and components to your environment.
+
+Complete configuration of your environment and deploy it as described in Installing Teamcenter Using Deployment Center.
+
+Create a Teamcenter environment that includes the following components as described in the TEM-based Teamcenter installation guides for Windows or Linux:
+
+Active Workspace client
+
+Teamcenter Microservices
+
+Active Workspace Gateway
+
+Make sure your Corporate Server includes these features:
+
+Active Architect Core
+
+Active Architect?UI Builder
+
+Once installed, log into Teamcenter using the Active Workspace interface and switch to the Active Architect workspace.","Hello! Thank you for reaching out with your question about enabling Active Architect in Siemens PLM software. Active Architect is typically associated with Teamcenter, which is a comprehensive product lifecycle management solution provided by Siemens.
+
+To enable Active Architect, you will generally need the appropriate permissions and configurations set up within your Teamcenter environment. Here is a step-by-step guide to help you get started:
+
+
+Verify Permissions: Ensure that you have the necessary permissions to access and configure Active Architect. This usually involves checking with your Teamcenter administrator.
+
+
+Access Teamcenter Interface: Log into your Teamcenter environment using your credentials.
+
+
+Navigate to Active Architect: Within the Teamcenter interface, locate the section or module related to Active Architect. This might require navigating through various menus depending on your Teamcenter version.
+
+
+Configuration: If Active Architect needs to be configured, follow the instructions provided in your Teamcenter documentation or consult your system administrator for specific configuration steps.
+
+
+Consult Documentation: If you encounter any issues or need more detailed guidance, I recommend consulting the official Siemens documentation. You can find valuable resources and support at Siemens Support.
+
+
+
+If you have further questions or need additional assistance, please feel free to ask. I'm here to help!"
+How Command Builder communicates with the,Command Builder communicates with the Declarative Artifact Service to store your changes. New content is stored as an add while changes are stored as a delta.,"Declarative command object - commands
+Declarative command object hierarchy
+A few basic objects define a declarative command.
+
+
+
+
+
+
+
+
+
+
+
+
+
+commands JSON object
+A command is the concept of a command.  Its property name in the commands object is the command Id.  Command contains the following properties:
+
+iconId: refers to the SVG icon stored in the image folder in the WAR location
+
+isGroup: true if a group command, false otherwise
+
+title: either an i18n key, or just a string
+
+Below are some example commands:
+","Hello! Thank you for reaching out with your question about the Command Builder in Siemens PLM software.
+
+The Command Builder is a tool that allows users to automate tasks and create custom commands within Siemens PLM software such as NX. It communicates with other components by utilizing APIs and scripting capabilities that are integrated into the software. In NX, for example, it can interact with the various modules and functionalities by executing scripts or commands that are recognized by the NX Open API. This allows for enhanced customization and automation of processes within the software.
+
+If you have any more questions or need further clarification, feel free to ask. I'm here to help!"
+What are the Prerequisites before running the,You must be a member of the dba group or a group that is granted dba privileges.,"Prerequisites for installing the Product Configurator service
+Note:
+Before deploying the Product Configurator service, see the Interoperability matrix in the Hardware and Software Certifications knowledge base article on Support Center to check compatibility of Product Configurator service and Teamcenter versions.
+
+The versions of the Product Configurator service and Teamcenter must match exactly, for example, Teamcenter 13.1.0.0 is compatible with Product Configurator service 13.1.0.0. For any exception, consult the product owners of the Product Configurator service and get their approval.
+
+For more detailed installation instructions, refer to the generalized information about microservices and the microservice framework, which applies to all the available application microservices, including the Product Configurator service.
+
+For more information, see Teamcenter Installation on Windows Using TEM or Teamcenter Installation on Linux Using TEM.
+
+The following are the prerequisites for installing the Product Configurator service:
+
+Docker
+
+Docker must be installed on a Linux machine on which you can deploy the Product Configurator service as well as the microservices framework component. Hybrid installations where the microservices framework component is installed on Windows and the configurator service is installed on Linux are not supported.
+
+Note:
+This component is a prerequisite only if the Product Configurator service is deployed as docker containers on Linux. This component is not needed for Windows deployments.
+
+Microservices framework
+
+The microservices framework must be installed before deploying the Product Configurator service. This component uses a service registry to maintain a list of running microservice instances and a service dispatcher to receive and route microservice requests.
+
+Deployment Center or TEM
+
+If installing through Deployment Center, you must use the latest available Deployment Center to install the Product Configurator service and dependencies. This centralized web application for deploying software to your Teamcenter environments simplifies the process of installing software and automates the deployment.
+
+If installing through TEM, you must have an understanding of how to install an asynchronous component.
+
+Currently, Teamcenter can be deployed on Windows and on Linux.","Hello! Thank you for your question about the prerequisites for running Siemens PLM software such as Teamcenter, NX, or Capital.
+
+To ensure a smooth installation and operation of these applications, please consider the following prerequisites:
+
+
+System Requirements: Ensure your hardware meets the minimum system requirements set by Siemens for each specific software. This generally includes specifications for processor speed, RAM, disk space, and compatible graphics hardware.
+
+
+Operating System: Verify that your operating system is compatible with the specific version of the Siemens software you intend to install. Siemens provides lists of supported operating systems for each release.
+
+
+Prerequisite Software: Some Siemens PLM products may require additional software components or frameworks. For instance, a compatible version of Java might be needed for Teamcenter, and specific libraries or drivers could be required for NX and Capital.
+
+
+Network Configuration: If you're installing Teamcenter, which often runs in a networked environment, confirm that your network settings and permissions are configured correctly.
+
+
+Licensing: Ensure you have the appropriate licenses for the software you wish to use. This includes any necessary server or client licenses.
+
+
+User Permissions: Make sure you have the necessary administrative rights to install software on your system.
+
+
+
+For detailed information specific to the version you're planning to use, I recommend checking the official Siemens documentation or contacting Siemens support for guidance. You can find more resources and support at the Siemens support portal: https://support.sw.siemens.com/.
+
+Please let me know if there's anything else I can assist you with!"
+How can we Manually configure the Teamcenter,"Before you deploy Teamcenter, fully complete the configuration process. Manually set the Teamcenter environment before you can run Teamcenter clients or utilities. Only the TC_ROOT and TC_DATA environment variables must be set.","Configure heterogeneous operating system environment
+If you are adding Windows Teamcenter clients to a Linux Teamcenter environment, you must perform the following tasks:
+
+Install Teamcenter and configure the database (Teamcenter application root and data directories) on a Windows system that can serve a common mount point for all Windows clients.
+
+This allows the Windows and non-Windows Teamcenter clients to interoperate, particularly in volume management.
+
+Synchronize the following files in the separate Teamcenter data directories:
+
+POM schema files (TC_DATA\pom_schema_server_sid)
+
+POM transmit files (\pom_transmit\*.sch)
+
+Dataset definition files (TC_DATA\gs_info\*.des)
+
+Make sure your Windows and Linux server configurations contain identical sets of Teamcenter features. For example, if you install features or custom templates on a Linux server, you must install the same features and templates on your Windows server.
+
+Configure File Management System (FMS) on Linux and Windows volume servers.
+
+Conversely, if you create a Teamcenter database by running the Teamcenter setup program from a Windows workstation, you must install Teamcenter on Linux clients you want to connect to the database.","Hello! Thank you for your question about manually configuring Teamcenter PLM software according to Siemens documentation. Here's a detailed guide to help you through the process:
+
+
+Installation Preparation:
+
+
+Ensure that your hardware and software meet the necessary system requirements specified by Siemens. This includes checking for compatible operating systems, databases, and any required prerequisites.
+
+
+
+Install Teamcenter:
+
+
+Use the Siemens installer to install the core components. During this step, you'll need to choose the type of installation, such as a server or client setup, depending on your organization's needs.
+
+
+
+Configuration:
+
+
+After installation, configure Teamcenter to align with your organizational requirements. This involves setting up the database, configuring the application server, and defining user roles and permissions.
+
+
+
+Data Model Configuration:
+
+
+Customize the data model to suit your business processes. This may include creating custom item types, properties, and workflows to ensure the system meets your specific needs.
+
+
+
+Testing:
+
+
+Conduct thorough testing to validate that the configuration is working as intended. Ensure all functionalities are operational and perform as expected.
+
+
+
+Deployment:
+
+
+After successful testing, deploy the configuration to the production environment.
+
+
+
+
+For detailed guidance, I highly recommend consulting the official Siemens Teamcenter documentation, which provides comprehensive instructions for each step. You can access these resources at: Siemens Support.
+
+If you have any more questions or need further assistance, feel free to ask. I'm here to help!"
+Is it required to provide a username and password,"Most of the command utilities are enabled by user authentication using the user ID and password supplied in the -u and -p arguments. If these arguments are not required, the command is enabled by default.","Using command-line utilities
+In order to perform some administrative activities, you must run command-line utilities. Even if it's not the only option, sometimes using command-line utilities can also make some administrative tasks easier.
+
+To run command-line utilities, you must have access to the Teamcenter platform command-line environment.
+
+For information about working with command-line utilities, refer to the Teamcenter Utilities in the Teamcenter documentation.","Hello! Yes, accessing Siemens PLM software such as Teamcenter, NX, or Capital does require a username and password. This authentication process is essential to ensure the security and integrity of the system, allowing only authorized users to access the software and its data. If you need further assistance or have additional questions, feel free to reach out. You can also visit the Siemens support page at https://support.sw.siemens.com/ for more information. If there's anything else I can help you with, please let me know!"
+What are procedures that use Linux and windows,"These procedures use Linux command syntax except where otherwise specified. On Windows systems, modify command syntax as follows: Replace forward slashes (/) with backslashes (\). Replace $ prefix characters with leading and trailing % characters.","Syntax conventions used in this guide
+This guide uses a set of conventions to define the syntax of Teamcenter commands, functions, and properties. Following is a sample syntax format:
+
+harvester_jt.pl [bookmark-file-name bookmark-file-name ...]
+                            [directory-name directory-name ...]
+The conventions are:
+
+Bold
+
+Bold text represents words and symbols you must type exactly as shown.
+
+In the preceding example, you type harvester_jt.pl exactly as shown.
+
+Italic
+
+Italic text represents values that you supply.
+
+In the preceding example, you supply values for bookmark-file-name and directory-name.
+
+text-text
+
+A hyphen separates two words that describe a single value.
+
+In the preceding example, bookmark-file-name is a single value.
+
+[ ]
+
+Brackets represent optional elements.
+
+...
+
+An ellipsis indicates that you can repeat the preceding element.
+
+Following are examples of correct syntax for the harvester_jt.pl command:
+
+harvester_jt.pl
+harvester_jt.pl assembly123.bkm
+harvester_jt.pl assembly123.bkm assembly124.bkm assembly125.bkm
+harvester_jt.pl AssemblyBookmarks","Hello! Thank you for your question regarding the use of Siemens PLM software, such as Teamcenter and NX, on Linux and Windows operating systems. Let me provide you with detailed instructions for each product.
+
+For Teamcenter:
+
+
+System Requirements: Ensure your system meets the specific hardware and software requirements for the version you are using. These can vary, so always check the latest documentation.
+
+
+Installation on Windows:
+
+
+Install a compatible database server, like Microsoft SQL Server.
+
+Set up an application server.
+
+Follow the installation guide from Siemens to install the Teamcenter client.
+
+
+
+Installation on Linux:
+
+
+Use a database server like Oracle or PostgreSQL.
+
+Configure the application server.
+
+Refer to the official Siemens installation guide for the specific steps on Linux.
+
+
+
+
+For NX:
+
+
+Installation on Windows:
+
+
+Download the installer provided by Siemens.
+
+Ensure your system meets the necessary specifications, including RAM, processor speed, and graphics capabilities.
+
+Follow the installation wizard to complete the setup.
+
+
+
+Installation on Linux:
+
+
+Prepare your environment by installing necessary libraries and dependencies.
+
+Consult the Siemens installation manual specific to your Linux distribution for detailed instructions.
+
+
+
+
+For more detailed instructions and the latest updates, I recommend visiting the Siemens support site at https://support.sw.siemens.com/. If you have any further questions or need additional assistance, please feel free to ask!"
+What is Command Builder command?,Command Builder is used to modify existing commands or create new ones.,"Command Builder overview
+You can use Command Builder to modify existing commands or create new ones. You can configure nearly every aspect of the commands for the Active Workspace interface.
+
+Command Builder communicates with the Declarative Artifact Service to store your changes. New content is stored as an add, while changes you make to content for which you do not have write access are stored as a delta.
+
+The Command Builder  is displayed only when you are:
+
+Logged on as an administrative user, such as a member of the dba group.
+
+Using the Active Architect workspace.
+
+The workarea toolbar
+When using the Command Builder pages, you will have access to the work area toolbar.
+
+
+Three commands on this toolbar allow you to easily perform necessary tasks instead of doing them manually.
+
+Build Changes 
+
+Perform a build of the Active Workspace development environment site plus the Active Architect changes. This does not export changes to the development environment, like exportToSrc would. It only compiles using both sources.
+
+Development Mode 
+
+Toggles the client to either use or not use developer mode.
+
+Reset Deltas 
+
+Resets (deletes) all of the customizations that anyone has created using the Active Architect builders.
+
+Caution:
+You will lose all Active Architect customizations created by all users since the last time an exportToSrc was performed.
+
+Commands
+
+Use this page to define a command's:
+
+Localized title
+
+Extended tooltip view name (and open the view)
+
+Command type
+
+Icon
+
+Placements
+
+Handlers
+
+Toolbars
+
+Use this page to view existing toolbars and to:
+
+Add commands to a toolbar.
+
+Delete commands from a toolbar.
+
+Change a command's priority on a toolbar.
+
+Decide if a command is relative to another command.
+
+Actions
+
+Use this page to:
+
+View and modify command actions already defined.
+
+Create new actions for use with commands.
+
+Edit action properties.","Hello! Thank you for your inquiry about the Command Builder in Siemens NX. The Command Builder is a feature in Siemens NX that allows users to automate tasks by creating custom commands. This tool provides a user-friendly interface for defining and executing command sequences, which can significantly enhance productivity and streamline workflows.
+
+If you're looking for more information or detailed guidance on how to use the Command Builder in NX, I recommend visiting the Siemens support site at https://support.sw.siemens.com/. This resource offers comprehensive documentation and support for various features in Siemens products, including NX.
+
+If you have any further questions or need additional assistance, feel free to ask. I'm here to help!"
+How can we specify license levels?,Use the -licenselevel argument to specify the license level of the user. The default value is author. The types of licenses available depend on your license agreement.,"Create License
+Go to the folder in which you want to create the License.
+
+Click New  > Add.
+
+In the Add panel, select the License type and enter the required properties.
+
+Click Add.","Hello! Thank you for reaching out with your question about specifying license levels in Siemens PLM software like NX, Teamcenter, or Capital.
+
+In Siemens NX, you can specify license levels by setting the appropriate environment variables or utilizing the NX Licensing Tool. This tool allows you to select different modules or applications according to your licensing agreement, which can be configured to match your specific requirements.
+
+For Teamcenter, licenses are managed via the Teamcenter License Server. This platform enables you to configure and allocate licenses to users based on their roles and the specific functionalities they need. This setup helps ensure that your team has the tools they need to work effectively.
+
+In Capital, licensing is typically managed through Siemens' licensing system. You can define license levels based on the tools and capabilities required for your workflows, ensuring that each user has access to the necessary functionalities.
+
+If you need more detailed guidance or assistance with configuring your specific licensing setup, I recommend contacting your Siemens support representative or consulting the official Siemens documentation available at Siemens Support.
+
+Please let me know if there's anything else I can assist you with!"
+What is the preferences_manager?,"This utility can be used to import and export preference information, manage preference definitions and instances, and change preference instance values.","Where can I get a list of preferences?
+There are several sources from which to retrieve a list of preferences and their definitions.
+
+Administration data report
+You can find the Administration Data Report in the References for Administrators and Customizers in the Teamcenter documentation area in Support Center.  In this report, you will find a complete list of all preferences shipped with Teamcenter.  When you install additional features, like Dispatcher, NX Integration, 4th Generation Design, and so on, additional preferences will be added to your site.  To get the most accurate and up-to-date listing of preferences contained in your site, you must create your own Administration Data Documentation report.
+
+Rich client
+You can use the various tabs of the rich client's Edit?Options menu to interact directly with preferences, including a report of which preferences have changed since installation.
+
+Raw XML export
+You can produce an XML file containing preference information using the preferences_manager utility.
+
+Active Workspace client
+You can interact directly with preferences using the showPreferences location.","Hello! Thank you for your question about the preferences_manager in Siemens PLM tools like NX, Teamcenter, or Capital.
+
+In Siemens NX, the preferences_manager is a tool that allows users to customize and manage their application settings. This includes options for user interface configurations, default file paths, and system performance settings. It helps users tailor the software to their specific needs and improve their workflow efficiency.
+
+In Teamcenter, preferences are managed through the ""Preferences"" feature, which allows administrators to set and control various user and system preferences across the organization. These preferences can dictate how data is displayed, user permissions, and system behavior to ensure consistency and security.
+
+For Capital, preferences management helps configure the software environment to meet specific electrical design and engineering requirements, ensuring that the tool supports the unique needs of your projects.
+
+If you need further details or assistance with setting preferences in any of these tools, please let me know, or you can visit the Siemens support portal at https://support.sw.siemens.com/ for more comprehensive guidance. Feel free to ask if you have any more questions!"
+Will this work for both export and import of preferences?,"Yes, this utility can be used to import and export preference information.","Exporting, editing, and importing preferences
+You can manually edit preference XML files to create or modify a preference, and then use the preferences_manager utility to load the XML files, or use the rich client to import the files.
+
+The preferences_manager supports batch operations and effective bulk processing.
+
+Make a copy of the preference XML file, for example, the tc_preferences.xml file.
+
+Apply your changes using an XML editor.
+
+Import the changes using the preferences_manager utility or the rich client Options dialog box.
+
+For more information about a preferences_manager utility, see the Teamcenter Utilities.
+","Hello! Thank you for your question regarding export and import processes in Siemens PLM software. Yes, Siemens PLM software does support both export and import functionalities. In Teamcenter, you can leverage PLM XML for data exchange between different systems, which is an effective method for importing and exporting data. Similarly, NX provides robust capabilities for importing and exporting CAD data in a variety of formats, ensuring interoperability with other CAD systems.
+
+For more specific guidance on how to execute these processes or to learn about supported formats, I recommend visiting the Siemens support site at https://support.sw.siemens.com/. There, you can find extensive documentation and resources tailored to your needs.
+
+If you have further questions or need additional assistance, please feel free to ask!"
+Can this cleans up stale preferences?,"Yes, it cleans up all the stale preferences that were not removed by other administrative tasks. It also removes preference values which are inconsistent with the preference type.","Why do I need preferences?
+You can use Teamcenter preferences to control various aspects of Teamcenter's behavior and appearance.
+
+Following are only a few examples of what preferences control:
+
+Whether or not live updates are allowed.
+
+Password requirements when not using LDAP.
+
+Which XML rendering template (XRT) to use.
+
+Which query to use as the default quick access query.
+
+Siemens Digital Industries Software recommends browsing through the list of preferences to see which ones might be useful to you. Each preference's definition will document its use.","Hello! Thank you for your question about cleaning up stale preferences in Siemens PLM software such as NX, Teamcenter, or Capital.
+
+For NX, managing user preferences can be done through the Customer Defaults or by using the menu option ""File -> Options -> Customize"" to reset or modify preferences. You may also manually edit or delete preference files, but be cautious, as this could affect your settings.
+
+In Teamcenter, preference management typically involves using the rich client or web client to update or delete user and system preferences. Administrators have access to more advanced options for managing these preferences.
+
+For Capital, preference management might involve working with configuration files or utilizing the interface options to update or reset settings.
+
+If you require specific guidance on how to perform these actions, I recommend consulting the official Siemens documentation or reaching out to Siemens support for detailed assistance. You can access support resources at https://support.sw.siemens.com/.
+
+If you have any further questions or need additional assistance, please feel free to ask!"
+What does the plmxml_export utility do?,"Exports objects from Teamcenter in the PLM XML format. If there are files for export, a directory is created, and the files are exported into that directory.","Export data using PLM XML
+To perform these steps, ensure that you extend your data to the presentation layer.
+
+In the class hierarchy, select the group, class or view that you want to use as the starting point for your export.
+
+Click the Export button .
+
+The Export dialog box opens.
+
+Click the PLM XML tab.
+
+In the Target Application box, select the transfer mode that you want to use for exporting your data.
+
+Enter a file name for your export file in the Output File box. Alternatively, you can browse to an existing file using the  button.
+
+If you work in a localized environment, select the language for which you want to export translations.
+
+Note:
+Teamcenter exports approved translations only.
+
+Click OK. Classification Admin exports all the data that you specified via the transfer mode to the specified file. You can view this file in a Web browser or in any XML editor.
+
+If the exported object includes images, these are contained in a separate folder in the export directory. To re-import data on another machine, you must ensure that you copy the image directory along with the exported data.","Hello! Thank you for your question about the plmxml_export utility in Siemens PLM software. The plmxml_export utility is a tool used within the Teamcenter suite to export data into the PLM XML format. This format is particularly beneficial for sharing product lifecycle management (PLM) data with other systems or for archival purposes. It allows for data exchange in a standardized and structured manner, facilitating better integration and communication between various PLM and CAD systems.
+
+If you're looking for detailed instructions or additional resources regarding the use of plmxml_export or any other Siemens PLM products, I recommend visiting the Siemens support portal at https://support.sw.siemens.com/. There, you can find more comprehensive documentation and support materials.
+
+Should you have any more questions or need further assistance, feel free to ask. I'm here to help!"
+"To export data, which argument should be used?",Use the -transfermode argument to specify the name of the transfer mode used to export the objects.,"Why would I export administration data?
+Export administration data from a site into an administration data export package, which you can use when you want to:
+
+Configure a target site the same as the source site.
+
+Export administration data from a test site, so you can import it to a production site.
+
+Collect information on a site, so you can compare it to another site.
+
+Export partial administration data from multiple developers into a source code management (SCM) system for compilation into a comprehensive set of administration data.
+
+You can use either the admin_data_export command line utility or the Teamcenter Environment Manager (TEM) to export administration data into an administration data package. Procedures in the TEM vary for partial export and full export.
+
+Note:
+It is important to be aware of the considerations for partial export of administration data.","To export data in Siemens Teamcenter or NX using command-line options, you can utilize specific tools and commands designed for these purposes.
+
+For Teamcenter, you can use the command-line utility called tc_export. This tool is used to export datasets or item revisions. You can configure it to include specific datasets and customize the export process according to your needs. If you're looking for step-by-step guidance on using tc_export, I would recommend visiting the Siemens support site for detailed documentation: Siemens Support.
+
+For NX, while the GUI provides options to export data in various formats (such as STEP, IGES, etc.), for command-line automation, you can utilize NX Open, which provides API capabilities to script export tasks. This requires some programming knowledge to set up scripts that can automate the export process.
+
+If you need more detailed instructions or help with setting up these tools, please let me know, and I'll be happy to assist further!"
+How to set a revision rule to export the BOM?,Use the -rev_rule argument to specify the revision rule applied to export a BOM.,"Use revision rules with assemblies
+If you are viewing a BOM assembly, you can apply revision rules to specify which components in the assembly display in the viewer. The system applies the revision rules in the same manner as in other Teamcenter modules.
+
+To set revision rules for the instance viewer:
+
+Open the instance viewer menu by clicking the  button in the upper left corner of the instance viewer.
+
+Choose Revision Rule from the menu.
+
+Work with the revision rules as you would in other modules.","Hello! Thank you for your question about configuring a revision rule to export the Bill of Materials (BOM) in Teamcenter. Here is a step-by-step guide to help you set up a revision rule for this purpose:
+
+
+Access Teamcenter: Start by logging into your Teamcenter environment with the appropriate credentials.
+
+
+Navigate to the Revision Rules Section: Depending on your Teamcenter version and configuration, locate the 'Revision Rules' section. This is typically found under the 'Preferences' or 'Tools' menu.
+
+
+Create or Modify a Revision Rule: Decide whether you need to create a new revision rule or modify an existing one. Define the criteria that meet your export requirements. This could include conditions like selecting the latest released revisions, specific statuses, or lifecycle phases.
+
+
+Apply the Revision Rule: Once your revision rule is configured, apply it to the BOM view. Ensure the rule includes all necessary components and sub-assemblies required for your export.
+
+
+Export the BOM: Utilize the export functionality to generate your BOM list using the configured revision rule. This is usually available through the 'Export' or 'Save As' options in Teamcenter, where you can choose formats like Excel, CSV, or XML.
+
+
+
+For more specific guidance tailored to your Teamcenter configuration or version, consulting the official Teamcenter documentation or reaching out to your system administrator might be beneficial. You can also visit the Siemens support site for additional resources: Siemens Support Center.
+
+If you have any more questions or need further assistance, feel free to ask!"
+Can the imantypedef argument export LOVs?,"Yes, the imantypedef argument exports the definition of the specified type.","Create a key-LOV
+You use key-LOVs to define one or more values that can be set for specific classification attributes. Once created, these lists are stored in the data dictionary and can be used and reused as required.
+
+The process of creating a key-LOV consists of creating the key-LOV in the database, adding and inserting entries and submenus, previewing the key-LOV form, and saving the key-LOV. You can also modify key-LOV entries or remove entries from the key-LOV.
+
+The following constraints apply when creating a key-LOV.
+
+Object
+
+Length in characters
+
+Key-LOV key
+
+31
+
+Key-LOV value
+
+63
+
+Key-LOV ID
+
+10
+
+Use caution when using key-LOVs with both systems of measure. When you convert from one system to another, Teamcenter does not convert the values.
+
+Click the Key-LOV tab.
+
+Teamcenter displays the Key-LOV pane.
+
+Click the Create button .
+
+Teamcenter displays the New Key-LOV dialog box. You use this dialog box to create and reserve an ID for the new key-LOV within the database.
+
+Caution:
+The key-LOV ID must be a negative number. It cannot be longer than 31 characters.
+
+Type a unique identifier for the key-LOV in the Key-LOV ID box and click OK.
+
+Note:
+Once a key-LOV ID is assigned, it should not be modified.
+
+The system displays the new key-LOV as an open folder (root) in the Detailed Key-LOV Definition pane.
+
+
+Open folder
+
+The label of the root folder contains the key-LOV ID that you created along with a series of question marks. The question marks indicate that the name of the key-LOV is not defined.
+
+The key-LOV ID and name are also displayed in the Key/ID and Entry Value boxes.
+
+Type a name for the key-LOV in the Entry Value box. This is a mandatory entry.
+
+Caution:
+The Entry Value string cannot be longer than 63 characters.
+
+Click anywhere in the Detailed Key-LOV Definition pane to update the key-LOV tree display.
+
+(Optional) In the Multi-Site Collaboration pane, choose the sites you want to share this Key-LOV definition.","Hello! Thank you for your question about Teamcenter. The imantypedef argument is not specifically used for exporting List of Values (LOVs) in Teamcenter. LOVs in Teamcenter are typically managed through the Business Modeler IDE, where you can configure and export them as needed.
+
+To work with LOVs in Teamcenter, you would typically follow these steps:
+
+
+Access Business Modeler IDE: Open the Business Modeler IDE in Teamcenter.
+
+Locate LOVs: Navigate to the section where LOVs are managed. This is usually found under the data model or LOV management section.
+
+Export LOVs: From here, you can configure your LOVs and use available options to export them.
+
+
+For more specific instructions, it would be helpful to know the version of Teamcenter you are using, as features can vary between versions. If you need detailed guidance on a particular scenario or version, please let me know!
+
+For additional resources or detailed documentation, you can visit the Siemens support site at Siemens Support.
+
+If you have any more questions or need further assistance, feel free to ask!"
+Can this utility help to encrypt the password?,"Yes, with the -encryptpwf argument, it can create an encrypted password file.","Password encryption
+You can provide an encrypted password for Deployment Center installation, as well as for command line utilities, by creating a secure encrypted password or password file. The dc_encrypt.bat utility (on Windows systems) and dc_encrypt.sh utility (on Linux systems) are located in the deployment_center directory of the software download kit.
+
+When creating an encrypted password, the input password is specified either in text form or in an environment variable that contains the password.
+
+Caution:
+The password must not be empty nor contain any whitespace characters such as space, tab, newline, carriage return, form feed, or vertical tab.
+
+In addition, the password must not contain any of the following characters:
+
+! @ $ % = & ' "" ^ : ; . _ < > ( ) { }
+
+-password
+Specify the clear text password for the Deployment Center administrator user that you want to encrypt.
+
+-env
+Specify the environment variable containing the Deployment Center administrator password.
+
+-file
+Specify the file in which you want to save the encrypted password.
+
+If the path contains spaces, enclose it in quotes.
+
+-help
+Displays the usage information for dc_encrypt.
+
+Example:
+To produce an encrypted password and save it to a file:
+
+dc_encrypt -password=dc_password 
+   -file=D:\pwd_files\dc_admin.pwf
+To produce an encrypted password without saving to a file:
+
+dc_encrypt -password=dc_password
+To produce an encrypted password from a password contained in an environment variable:
+
+dc_encrypt -env=DC_PWD_ENVAR
+Note:
+If you generate an encrypted password without using the -file argument, you must prefix the encrypted password with dc: and save it to a text file before you can use the encrypted password with a Deployment Center utility. For example, save the following to a file named dc_admin.pwf:
+
+dc:encrypted-PW
+You can create an encrypted password or password file that can be used by these Deployment Center utilities:
+
+deployment_center.bat -maintenance can also update an existing password later.
+
+send_configuration_to_dc
+
+deploy
+
+dc_quick_deploy can also generate encrypted passwords.
+
+Use dc_encrypt to generate password files.","Hello! Thank you for reaching out with your question. Yes, Siemens PLM software, such as Teamcenter, supports password encryption functionality. Teamcenter uses secure methods to encrypt and manage user credentials to ensure data protection and security. If you have any specific concerns or need further assistance with the security features in Teamcenter or other Siemens PLM products, please feel free to ask. You can also find more detailed information and support at the Siemens support portal: https://support.sw.siemens.com/.
+
+If there's anything else you need help with, or if you have additional questions, please let me know. I'm here to assist you!"
+When Command Builder is visible?,"The Command Builder is displayed only when you are logged on as an administrative user, such as a member of the dba group, and using the Active Architect workspace.","Declarative command object - visibleWhen
+Declarative command object hierarchy
+A few basic objects define a declarative command.
+
+
+
+
+
+
+
+
+
+
+
+
+
+visibleWhen JSON object
+This determines when a command handler is visible. A command handler must be both active and visible to be displayed in the UI.
+
+In the following commandHandlers, various visibleWhen conditions are shown.
+
+
+
+Note:
+Declarative conditions can be defined with arbitrary expressions utilizing client side context.  However, to accommodate server-side visibility logic the IApplicationContextService keeps track of the commands which the server evaluates to be visible.  Therefore you can build expressions for your declarative condition that refer to the real-time server-side visibility.
+
+For example, if you want to have a condition expression that uses the server-side visibility of the Awp0Checkout command your condition expression would simply be ""ctx.visibleServerCommands?.Awp0Checkout"".  This variable can be used by itself or it can be used with other client side expressions.
+
+The Business Modeler IDE documentation for your Teamcenter platform contains information on how to create command visibility conditions.","Hello! Thank you for your question about Siemens NX. The Command Builder in Siemens NX is typically visible when you are working in a customizable environment or when the software is configured for command customization. This tool allows users to create, modify, and manage custom commands within NX. If you're not seeing the Command Builder, you might need to check your configuration settings or ensure you have the appropriate permissions to access this feature.
+
+If you need further assistance with configuring the Command Builder or have additional questions, you can refer to the Siemens support documentation available at Siemens Support Center.
+
+If you have any more questions or need further help, please feel free to ask!"
+How to generate a POM transmit file using this?,Use the -gen_xmit_file user-id password group argument to generate the transmit file containing a copy of the Teamcenter schema.,"Basic steps to creating POM enqueries
+If you create a POM enquiry, you must follow a number of steps and answer a number of questions:
+
+Create your query. Each query must have a unique name; it should be something that you can recognize later and describes what it does.
+
+Add the data you want returned to your enquiry.
+
+Add any attributes you need for where clauses, joins, or other items.
+
+Create expressions with the attributes from the previous step to make a where clause.
+
+Optionally, add an ORDER BY clause.
+
+Execute the enquiry and extract the results.
+
+Clean up.
+
+Below are a number of examples that illustrate these steps for different cases.","Hello! Thank you for your question about generating a POM transmit file using Siemens Teamcenter.
+
+To create a POM transmit file in Teamcenter, you typically follow these steps:
+
+
+Access Teamcenter Rich Client: Start by logging into the Teamcenter Rich Client, as this functionality is often accessed through this interface.
+
+
+Select Items or Datasets: Navigate to the items or datasets you wish to include in the POM transmit file. You can use the search feature or select them directly from your workspace.
+
+
+Initialize POM Transmit: Once you have your items selected, right-click on them and look for an option related to ""POM Transmit"" or ""Export."" This option might be available directly or through a specific module depending on your Teamcenter deployment.
+
+
+Configure Transmit Settings: You will be prompted to configure the settings for the transmit file. This includes selecting the format, specifying the contents, and setting any necessary options for dependencies or metadata.
+
+
+Generate the File: After configuring your settings, proceed to generate the POM transmit file. Teamcenter will compile the selected data into a package that can be transmitted or stored as needed.
+
+
+Save and Share: Once the file is generated, save it to your desired location. You can then share this file with others or use it for further processing.
+
+
+
+For more detailed instructions or if you encounter any specific issues, you can refer to the Siemens support page at https://support.sw.siemens.com/.
+
+If you need further assistance or have any more questions, feel free to ask. I'm here to help!"
+Can this help in gathering database statistics,"Yes, use the -regen_db_stats argument to gather database statistics for the schema and/or specific tables.","Performance statistics
+You can estimate the duration of your bulk update gathered on the following performance statistics, based on custom ADSPart objects.
+
+Custom ADSParts
+
+attribute_export in seconds
+
+tcxml_import in seconds
+
+Total time in seconds
+
+169
+
+11.261
+
+13.115
+
+24.376
+
+602
+
+28.001
+
+27.569
+
+55.57
+
+1,356
+
+52.338
+
+73.519
+
+125.857
+
+9,570
+
+318.393
+
+687.489
+
+1,005.882
+
+29,241
+
+954.282
+
+1,522.68
+
+2,476.962
+
+The statistics are based on the following setup:
+
+Oracle database running on machineA.
+
+Teamcenter server running on machineB.
+
+CPU speed: 3 GHz
+
+CPU type:  Intel Pentium 4 CPU 3.00GHz
+
+Memory:  2 GB
+
+Both machineA and machineB are on a LAN network.
+
+The UGII_CHECKING_LEVEL environment variable is set to 0.","Hello! Thank you for your question about Siemens PLM software. Both Teamcenter and NX are powerful tools that can help manage and analyze data, but they aren't specifically designed for gathering database statistics in the traditional sense, like a database management system would.
+
+Teamcenter, for instance, is more focused on product lifecycle management, which involves managing product data and process information throughout the entire lifecycle of a product. It can certainly help with organizing and accessing data effectively, but for specific database statistics, you might need to use additional tools or software integrated with your database system.
+
+If you have more questions or need further assistance with Siemens PLM products, please feel free to ask!"
+What all arguments we use to generate a POM schema,"Use the -regen_schema_file argument followed by user-id, password, and group values to generate a new POM schema file.","Basic steps to creating POM enqueries
+If you create a POM enquiry, you must follow a number of steps and answer a number of questions:
+
+Create your query. Each query must have a unique name; it should be something that you can recognize later and describes what it does.
+
+Add the data you want returned to your enquiry.
+
+Add any attributes you need for where clauses, joins, or other items.
+
+Create expressions with the attributes from the previous step to make a where clause.
+
+Optionally, add an ORDER BY clause.
+
+Execute the enquiry and extract the results.
+
+Clean up.
+
+Below are a number of examples that illustrate these steps for different cases.","Hello! Thank you for your question about generating a POM schema in Siemens Teamcenter.
+
+In Teamcenter, the process of generating a POM schema involves using the genpom command, which is a part of the Teamcenter utilities. This command helps in generating the POM schema files, which are crucial for understanding the data model and structure within your Teamcenter environment. Here are some of the key arguments you might use with the genpom command:
+
+
+Database Type: Specify the type of database you are using with Teamcenter, such as Oracle or Microsoft SQL Server.
+
+Output Directory: Define the directory where you want the generated POM schema files to be stored.
+
+Configuration Options: Include additional configuration options that might be specific to your Teamcenter setup. These could relate to your organization's specific deployment or customization requirements.
+
+
+For detailed guidance on using the genpom command and the specific arguments required for your setup, I recommend consulting the Teamcenter documentation or reaching out to your Teamcenter administrator. They can provide instructions tailored to your organization's configuration and help ensure you generate the schema correctly.
+
+You can also visit Siemens support for more resources or assistance: Siemens Support.
+
+If you need further assistance or have any other questions related to Siemens PLM products, please feel free to ask!"
+Is it possible to store changes in Command,Command Builder communicates with the Declarative Artifact Service to store your changes. Changes you make to content for which you do not have write access are stored as a delta.,"Modifying commands
+To help make your users' interface more streamlined and efficient, you can change various features of commands using the Active Architect workspace.
+
+How can I change commands?
+Icon
+What the command looks like is specified in its basic definition. Command icons can be changed in the Icon Preview section on the Commands page of the Command Builder.
+
+Placement
+Where a command appears is part of its commandPlacements definition. Command placement can be changed in the Placements section of the Command Builder.
+
+Visibility
+When a command appears is part of its commandHandlers definition. Command visibility can be changed in the Handlers section of the Command Builder. Command visibility is determined by a combination of server-side and client-side conditions.
+
+Action
+What the command does is determined by its commandHandlers and its action definition. Command actions can be changed in the Handlers section and the Actions page of the Command Builder.
+
+Labels
+The default setting of whether command names are displayed is controlled by the AW_show_command_labels preference. If the user changes the Labels  setting in the UI, a user preference instance is created for that user.
+
+You can also set the default at the workspace level by adding the showCommandLabel setting in the workspace definition file. This can only be overridden by a user preference instance.
+
+Example:
+Contribute the setting to the Author workspace.
+
+.../stage/src/workspace_contribution_{myContribFile}.json
+
+{
+    ""schemaVersion"": ""1.0.0"",
+    ""workspaceId"": ""TcAuthorWorkspace"",
+    ""settings"": {
+		""showCommandLabel"": false
+    }
+}
+Example:
+Adding the setting to your custom workspace.
+
+.../stage/src/workspace_{myWorkspace}.json
+
+  ...
+  ""workspaceId"": ""..."",
+  ""workspaceType"": ""Exclusive"",
+  ...
+  ""settings"":{
+      ""showCommandLabel"": false
+  },
+  ...","Hello! Thank you for your question about storing changes in Siemens PLM software command functionality.
+
+In Siemens PLM software like Teamcenter and NX, there are comprehensive tools available to manage and store changes effectively. In Teamcenter, you can use the change management capabilities to track and document modifications throughout the product lifecycle. This includes functionalities to create and manage change requests, change notices, and change tasks, ensuring that every change is properly documented and controlled.
+
+NX also supports managing design changes through its revision and history tracking features, allowing you to maintain a detailed record of all modifications made to your designs.
+
+If you need more detailed instructions on utilizing these features, I recommend visiting the Siemens support portal at https://support.sw.siemens.com/ for more specific guidance and documentation. If you have any other questions or need further assistance, feel free to ask. I'm here to help!"
+How can we Add a list to the panel?,"1. Select the Open in Panel Builder button to see the empty panel. <br> 2. Your command will not be visible while you are in the Panel Builder because that toolbar is not displayed. <br> 3. Switch to Canvas for a WYSIWYG layout. <br> 4. With the panel selected, change the Caption to Tasks and then select Update. <br> 5. Drag a List component onto the canvas and drop it inside the inner-most rectangle. <br> 6. With the new list selected, choose Allows the user to select a single item and then select Update. <br> 7. Select Save Changes. <br> 8. Do not change the view and view model name when prompted. Just select Save. <br> 9. Switch to the Editor tab and make the following changes: <br>  Replace the ""loadData"": {} action with the provided action configuration. <br> 10. Add the following initDataProvider action: ""initDataProvider"": { <br> 11. Add a onMount lifecycle hook for the data provider: ""lifecycleHooks"": { ""onMount"": ""initDataProvider"" } <br> 12. Save Changes. <br> 13. Test your updated command in Command Builder. The panel should now display your list of tasks.","Add a list to the panel
+Add a list of your current tasks to the command panel.
+
+Prerequisites
+You must:
+
+Have completed Create a new command with a panel.
+
+Have the custCmdShowTasks command open in Command Builder.
+
+Be in developer mode.
+
+Have at least one task in your inbox.
+
+Video
+
+Procedure
+Select the Open in Panel Builder button to see the empty panel.
+
+Your command will not be visible while you are in the Panel Builder because that toolbar is not displayed.
+
+Switch to Canvas for a WYSIWYG layout.
+
+With the panel selected, change the Caption to Tasks and then select Update.
+
+Drag a List component onto the canvas and drop it inside the inner-most rectangle.
+
+With the new list selected, choose Allows the user to select a single item and then select Update.
+
+Select Save Changes .
+
+Do not change the view and view model name when prompted. Just select Save.
+
+Switch to the Editor tab and make the following changes:
+
+Replace the ""loadData"": {} action with the following.
+
+""loadData"": {
+    ""actionType"": ""TcSoaService"",
+    ""serviceName"": ""Internal-AWS2-2023-06-Finder"",
+    ""method"": ""performSearchViewModel5"",
+    ""inputData"": {
+        ""searchInput"": {
+            ""maxToLoad"": 50,
+            ""maxToReturn"": 50,
+            ""providerName"": ""Awp0InboxProvider"",
+            ""searchCriteria"": {
+                ""searchInboxContentType"": ""myTasks"",
+                ""searchFromLocation"": ""global"",
+                ""searchString"": """"
+            },
+            ""searchFilterFieldSortType"": ""Priority"",
+            ""startIndex"": 0
+        }
+    },
+    ""policy"": {
+        ""types"": [
+            {
+                ""name"": ""BusinessObject"",
+                ""properties"": [
+                    {
+                        ""name"": ""awp0CellProperties""
+                    }
+                ]
+            }
+        ]
+    },
+    ""outputData"": {
+        ""totalFound"": ""totalFound"",
+        ""filterResults"": ""{{json:searchResultsJSON}}""
+    }
+}
+Add the following initDataProvider action:
+
+""initDataProvider"": {
+      ""actionType"": ""dataProvider"",
+      ""method"": ""wysListDataProvider1""
+},
+Add a onMount lifecycle hook for the data provider.
+
+""lifecycleHooks"": {
+  ""onMount"": ""initDataProvider""
+}
+Select Save Changes .
+
+Do not change the view and view model name when prompted. Just select Save.
+
+Switch back to the Command Builder and test your updated command. The panel should now display your list of tasks.
+
+Results
+You can see a list of your tasks in the command panel and select one of them.
+","Hello! Thank you for your question about adding a list of items to a user interface panel in Siemens PLM software like Teamcenter, NX, or Capital.
+
+In Teamcenter, you can customize the user interface by using the Teamcenter Style Sheet or the Rich Client Platform (RCP) to add custom panels and lists. This often involves creating a custom XML style sheet or Java code to define how the list should be displayed and managed within the interface. For detailed guidance, you can refer to the Teamcenter documentation or visit the Siemens support site at Siemens Support.
+
+In NX, you can use the NX Open API to customize the user interface. With NX Open, you can create custom dialog boxes and panels, and add lists by programming in various supported languages like C++, Java, Python, or VB.NET. You can find more detailed instructions in the NX documentation, accessible through the Siemens support portal.
+
+For Capital, you can utilize the Capital API to customize the user interface and add lists to panels. This involves scripting and configuration within the Capital environment to meet your specific needs. Detailed instructions can be found in the Capital documentation, also available through the Siemens support site.
+
+If you need further assistance or specific documentation, please feel free to reach out. I'm here to help!"
+How to Open Panel Builder?,"Open the Panel Builder in one of several ways: 1) open it without a target panel and use it to follow your main UI choices, 2) create or modify command panels directly by command ID, or 3) open it from the Command Builder while editing a command.","Opening Panel Builder
+Open the Panel Builder in one of several ways:
+
+Open it without a target panel and use it to follow your main UI choices.
+
+Create or modify command panels directly by command ID.
+
+Open it from the Command Builder while editing a command.
+
+After making any changes, save your work by selecting Save Changes .
+
+Follow the UI
+In a duplicate browser tab, open the Panel Builder  directly from the global navigation toolbar.
+
+
+As you open the Active Workspace command panels in your original browser tab , the panel builder detects them and opens the panel definition for that command in the editor .
+
+Open a command panel directly
+You can open a command panel directly if you know the command ID. After opening Panel Builder, add the following to the URL:
+
+?viewModelId={commandID}
+If the command ID you enter does not have a command panel defined for it, Panel Builder creates one. If the command does not implement a panel, this new panel is not used.
+
+Example:
+To open the command panel for the Add command, use Awp0ShowCreateObject for the command ID.
+
+
+Open from the Command Builder
+When using Command Builder, you can select Open in Panel Builder from the Open  command group.
+
+
+This sends the command panel view ID to Panel Viewer and opens it for you.","Hello! Thank you for your question about opening the Panel Builder in Siemens PLM software. In Siemens PLM products such as Capital, the Panel Builder is utilized for designing and managing electrical panel layouts. To open the Panel Builder in Capital, you typically need to navigate through the Capital interface to access the specific module or toolset for panel design.
+
+Here is a step-by-step guide to help you:
+
+
+Launch Capital: Start by opening the Capital software on your computer.
+
+
+Navigate to the Design Environment: Once Capital is open, locate and access the design environment. This is usually available from the main dashboard or menu.
+
+
+Select the Panel Design Module: Look for the Panel Design or Panel Builder option within the design environment. This might be listed under tools or modules, depending on your version of Capital.
+
+
+Open the Panel Builder: Click on the Panel Builder option to launch the tool. This will allow you to start designing or managing your electrical panel layouts.
+
+
+Follow Version-Specific Instructions: If you are using a specific version of Capital, such as 2312 or 2406, ensure you follow any version-specific instructions or guidelines that may apply.
+
+
+
+For further detailed instructions, you can refer to the Siemens support documentation available at https://support.sw.siemens.com/. This resource can provide additional guidance tailored to your specific version and needs.
+
+If you need more help or have specific questions about your version of Capital, feel free to ask. I'm here to assist you further!"
+What is Panel builder canvas?,Use the Panel Builder canvas to create or modify a panel using drag-and-drop.,"Panel builder canvas
+
+Use the Panel Builder canvas to create or modify a panel using drag-and-drop.
+
+Navigating nested panels
+The Panel Builder supports nested panels. To navigate nested panels:
+
+
+The breadcrumb shows you where you are in the nested panel hierarchy. In this example, you are at the top: Awp0ShowCreateObject.
+
+The Components area shows you any subpanels that exists. Selecting one will change to that subpanel.
+
+Subpanels are also shown in the main canvas area, and can be selected to change to that subpanel.
+
+
+In this example, the breadcrumb shows that you are viewing the AwAddNavigate subpanel..
+
+The Components area shows you that there are no subpanels.
+
+Drag and drop elements
+Drag elements onto the canvas to create new panel widgets, layouts, or properties.
+
+
+Save your changes using the Save Changes  button.
+
+Edit properties
+Select a UI element on the canvas to edit its properties in the props panel.
+","Hello! Thank you for your question about the Panel Builder Canvas in Siemens Capital software. The Panel Builder Canvas is a feature within Siemens Capital that offers a user-friendly interface for designing and visualizing electrical panels and harnesses. It enables engineers to efficiently layout components, manage wiring, and ensure compliance with design specifications, which is essential for optimizing the design process and improving the accuracy of electrical systems in complex projects.
+
+If you have any more questions or need further assistance regarding Siemens Capital or any other Siemens PLM products, feel free to ask! For additional resources or support, you can also visit the Siemens support page at https://support.sw.siemens.com/."
+How do I change the user interface for Active,"You generally change the user interface for Active Workspace using customization methods. However, as an administrator, you can perform simple configurations that only involve changing certain configuration files, such as style sheets.","User interface configuration for Active Workspace
+How do I change the user interface for Active Workspace?
+You generally change the user interface for Active Workspace using customization methods. However, as an administrator, you can perform simple configurations that only involve changing certain configuration files, such as style sheets.
+
+Why configure the user interface?
+You can emphasize information specific to your company's processes, such as displaying custom properties on tiles or exposing custom business object types.
+
+What can I configure?
+In Active Workspace, you can:
+
+Configure the home page.
+
+Configure tables.
+
+Change which properties appear on object cells.
+
+Change the layout of the main work area.
+
+Add commands to the user interface.
+
+Enable your custom business object.
+
+Enable your custom workflow handler.
+
+Define the revision rule list.","Hello! Thank you for reaching out with your question about changing the user interface settings for Active Workspace in Siemens Teamcenter.
+
+To modify the user interface settings in Active Workspace, please follow these detailed steps:
+
+
+Log into Active Workspace: Start by logging into your Teamcenter Active Workspace environment.
+
+
+Access User Settings: Click on your user profile or the settings icon, usually located at the top right corner of the interface.
+
+
+Navigate to Preferences: Within the user settings menu, look for an option labeled 'Preferences' or 'User Preferences.'
+
+
+Adjust Interface Settings: Here, you can customize various interface settings, such as theme, layout, language, and more, according to your preferences.
+
+
+Save Changes: After making your desired changes, ensure you save them to apply the new settings.
+
+
+
+For further guidance or if you encounter any issues, you can visit the Siemens support site at https://support.sw.siemens.com/ for more information or assistance.
+
+If you need more specific guidance or have additional questions, please feel free to ask. I'm here to help!"
+Why configure the user interface?,"You can emphasize information specific to your company's processes, such as displaying custom properties on tiles or exposing custom business object types.","User interface configuration for Active Workspace
+How do I change the user interface for Active Workspace?
+You generally change the user interface for Active Workspace using customization methods. However, as an administrator, you can perform simple configurations that only involve changing certain configuration files, such as style sheets.
+
+Why configure the user interface?
+You can emphasize information specific to your company's processes, such as displaying custom properties on tiles or exposing custom business object types.
+
+What can I configure?
+In Active Workspace, you can:
+
+Configure the home page.
+
+Configure tables.
+
+Change which properties appear on object cells.
+
+Change the layout of the main work area.
+
+Add commands to the user interface.
+
+Enable your custom business object.
+
+Enable your custom workflow handler.
+
+Define the revision rule list.","Configuring the user interface in Siemens PLM software such as NX, Teamcenter, or Capital is beneficial for enhancing productivity and efficiency. By customizing the interface, you can tailor it to fit your specific workflow, making it easier to access the tools and features you use most frequently. This personalization helps to reduce the time spent navigating the software, allowing you to focus more on your design and engineering tasks.
+
+For detailed guidance on customizing the interface for each product, you can refer to Siemens' support resources. These resources provide step-by-step instructions and best practices tailored to each software. You can find more information and support at Siemens Support.
+
+If you have any specific questions about customizing the interface in NX, Teamcenter, or Capital, feel free to ask. I'm here to help!"
